@@ -14,7 +14,7 @@ public class Day01 : IDay
     // 2. Multiply them together and return the result
     public string Part2(string input) => ProductOfIds(input, false);
 
-    private static string[] Parse(string input)
+    public static string[] Parse(string input)
     {
         return input.Split(
             ["\r\n", "\r", "\n"],
@@ -22,15 +22,20 @@ public class Day01 : IDay
         );
     }
 
-    private static string ProductOfIds(string input, bool mostCommon)
+    public static Dictionary<string, int> CountFrequencies(string input)
     {
-        var ids = Parse(input);
         var frequency = new Dictionary<string, int>();
-
-        foreach (var id in ids)
+        foreach (var id in Parse(input))
         {
             if (!frequency.TryAdd(id, 1)) frequency[id]++;
         }
+
+        return frequency;
+    }
+
+    private static string ProductOfIds(string input, bool mostCommon)
+    {
+        var frequency = CountFrequencies(input);
 
         var ordered = mostCommon 
             ? frequency.OrderByDescending(x => x.Value) 
