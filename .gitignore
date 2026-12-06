@@ -482,3 +482,4 @@ FodyWeavers.xsd
 *.sln.iml
 
 inputs/
+.idea/

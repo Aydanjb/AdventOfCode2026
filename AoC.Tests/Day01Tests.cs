@@ -35,4 +35,10 @@ public class Day01Tests
     {
         Assert.Equal("186276", _day.Part1(Example));
     }
+    
+    [Fact]
+    public void Part2_Example()
+    {
+        Assert.Equal("193050", _day.Part2(Example));
+    }
 }
