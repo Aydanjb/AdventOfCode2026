@@ -1,22 +1,18 @@
-﻿public class CyclicArray
+﻿namespace Solutions.common;
+
+public class CyclicArray(int[] initialData)
 {
-    private readonly int[] _data;
-    private int _head { get; set; }
+    private readonly int[] _data = initialData ?? throw new ArgumentNullException(nameof(initialData));
+    private int Head { get; set; }
 
-public int Length => _data.Length;
+    public int Length => _data.Length;
 
-    public CyclicArray(int[] initialData)
-    {
-        _data = initialData ?? throw new ArgumentNullException(nameof(initialData));
-        _head = 0;
-    }
-    
     public void Rotate(int k)
     {
         if (_data.Length == 0) return;
         
         int shift = k % _data.Length;
-        _head = (_head - shift + _data.Length) % _data.Length;
+        Head = (Head - shift + _data.Length) % _data.Length;
     }
 
     public int this[int index]
@@ -26,14 +22,14 @@ public int Length => _data.Length;
             if (index < 0 || index >= _data.Length)
                 throw new IndexOutOfRangeException();
 
-            return _data[(_head + index) % _data.Length];
+            return _data[(Head + index) % _data.Length];
         }
         set
         {
             if (index < 0 || index >= _data.Length)
                 throw new IndexOutOfRangeException();
 
-            _data[(_head + index) % _data.Length] = value;
+            _data[(Head + index) % _data.Length] = value;
         }
     }
 }
